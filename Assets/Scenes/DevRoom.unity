@@ -11503,7 +11503,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: c870883bd5e82ca4b9705d7bddd8cafa, type: 3}
-  m_PlayOnAwake: 0
+  m_PlayOnAwake: 1
   m_Volume: 0.6
   m_Pitch: 1
   Loop: 1
@@ -19481,7 +19481,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: b31d3704be8f9354aa3a6e464d048e68, type: 3}
-  m_PlayOnAwake: 0
+  m_PlayOnAwake: 1
   m_Volume: 0.6
   m_Pitch: 1
   Loop: 1
@@ -27519,6 +27519,7 @@ MonoBehaviour:
   playerMovement: {fileID: 61907687}
   storePos: {fileID: 359013414}
   startPos: {fileID: 482509657}
+  levelLoader: {fileID: 1403728356}
   maud: {fileID: 330585549}
   doLoad: 0
 --- !u!1 &1026550442
@@ -35784,7 +35785,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 6a035ebf65b237b42a6e4e6ab280fcde, type: 3}
-  m_PlayOnAwake: 0
+  m_PlayOnAwake: 1
   m_Volume: 0.6
   m_Pitch: 1
   Loop: 1

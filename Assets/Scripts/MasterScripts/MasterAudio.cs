@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class MasterAudio : MonoBehaviour
 {
@@ -16,28 +15,28 @@ public class MasterAudio : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        levelPlayer.enabled = true;
-        storePlayer.enabled = true;
+        levelPlayer.enabled = false;
+        storePlayer.enabled = false;
     }
 
     private void FixedUpdate()
     {
         if (!inStore && !levelPlayer.isPlaying) {
-            storePlayer.Stop();
-            levelPlayer.Play();
+            storePlayer.enabled = false ;
+            levelPlayer.enabled = true ;
         }
         else if (inStore && !storePlayer.isPlaying) {
-            levelPlayer.Stop();
-            storePlayer.Play();
+            levelPlayer.enabled = false;
+            storePlayer.enabled = true;
         }
         
         if(playerRB.linearVelocity.magnitude > speedDetection && !windPlayer.enabled)
         {
-            windPlayer.Play();
+            windPlayer.enabled = true;
         }
         else if (playerRB.linearVelocity.magnitude <= speedDetection && windPlayer.enabled)
         {
-            windPlayer.Stop();
+            windPlayer.enabled = false;
         }
 
     }

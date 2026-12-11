@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -36,13 +37,16 @@ public class MasterUI : MonoBehaviour
 
     [SerializeField] public Transform storePos;
     [SerializeField] public Transform startPos;
+    [SerializeField] public GameObject levelLoader;
 
     [SerializeField] public MasterAudio maud;
 
     private InputAction escape;
     private Vector3 loadPos;
+    private bool firstRun;
 
     public bool doLoad = false;
+    private List<GameObject> loadedLevels = new List<GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -60,6 +64,8 @@ public class MasterUI : MonoBehaviour
         reachUpgrade.onClick.AddListener(() => { upgrade(Skill.Reach); });
 
         startRun.onClick.AddListener(() => {
+            if (firstRun) { firstRun = false; }
+            else { unLoadLevels(); }
             playerTransform.position = startPos.position;
             currentState = CursorState.Crosshair;
             playerMovement.stamina = 120f;
@@ -68,6 +74,7 @@ public class MasterUI : MonoBehaviour
             LoadLevel();
             maud.inStore = false;
             playerMovement.isRunning = true;
+            levelLoader.transform.position = startPos.position + (Vector3.up * 10f);
         });
 
         escape.started += OnActionPerformed;
@@ -157,5 +164,15 @@ public class MasterUI : MonoBehaviour
         loadPos.y += 20f;
         int rand = Random.Range(0, stages.Length);
         GameObject lvl = Instantiate(stages[rand], loadPos, stages[rand].transform.rotation);
+        loadedLevels.Add(lvl);
+    }
+
+    private void unLoadLevels()
+    {
+        foreach (GameObject lvl in loadedLevels)
+        {
+            Destroy(lvl);
+        }
+        loadedLevels.Clear();
     }
 }
